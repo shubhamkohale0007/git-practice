@@ -18,16 +18,19 @@ jobs:
          - name: check code
            run: echo "Checking code..."
     build:
+        needs: code
         runs-on: ubuntu-latest
         steps:
          - name: build project
            run: echo "Building project..."
     test:
+        needs: build
         runs-on: ubuntu-latest
         steps:
          - name: run tests
            run: echo "Running tests..."
     deploy:
+        needs: test
         runs-on: ubuntu-latest
         steps:
          - name: deploy project
